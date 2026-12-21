@@ -1,1 +1,3 @@
-# studybuddy-14days
+# StudyBuddy – AI-Powered Study Assistant
+
+StudyBuddy is an AI-powered study assistant that I am developing as part of the 14 Days of AI Agents Challenge by Indian Data Club. The goal of this project is to build an intelligent learning companion that helps students understand Python programming concepts, explore study materials, ask questions, and learn more effectively. In the upcoming days, I will gradually explore AI Agents, Large Language Models, tools, and other AI technologies to develop StudyBuddy into a useful study assistant. This repository will document my daily learning, experiments, and project progress throughout the challenge.

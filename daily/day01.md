@@ -108,6 +108,5 @@ AI hallucination occurs when an AI model generates incorrect or fabricated infor
 
 Created the initial StudyBuddy repository and documented Day 1 learning.
 
-**Next step:** Continue exploring AI Agents and gradually develop StudyBuddy.
 
-\#14DaysOfAIAgents #IndianDataClub
+

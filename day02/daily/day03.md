@@ -1,6 +1,4 @@
-
-
-\# Day 3 – Open and Closed Models: Groq, Ollama and LangChain
+\# Day 3 - Open and Closed Models: Groq, Ollama and LangChain
 
 
 
@@ -58,7 +56,7 @@
 
 
 
-I tested three models using the same three prompts.
+I tested three models using the same prompt.
 
 
 
@@ -66,23 +64,19 @@ I tested three models using the same three prompts.
 
 
 
-1\. Large Groq – GPT-OSS 120B
+1\. Large Groq - GPT-OSS 120B
 
-2\. Small Groq – GPT-OSS 20B
+2\. Small Groq - GPT-OSS 20B
 
-3\. Local Ollama – Llama 3.2
-
-
-
-\### Prompts used
+3\. Local Ollama - Llama 3.2
 
 
 
-1\. What is generative AI? Explain in simple words.
+\### Prompt used
 
-2\. Explain the difference between AI and machine learning in three points.
 
-3\. Give three practical examples of AI agents in education.
+
+What is generative AI? Answer in one line.
 
 
 
@@ -90,15 +84,15 @@ I tested three models using the same three prompts.
 
 
 
-| Model | Average response time | Quality score |
+| Model | Response time | Quality score |
 
 |---|---:|---:|
 
-| Groq GPT-OSS 120B | 1.38 seconds | 4/5 |
+| Groq GPT-OSS 120B | 0.57 seconds | 4/5 |
 
-| Groq GPT-OSS 20B | 1.16 seconds | 4/5 |
+| Groq GPT-OSS 20B | 0.71 seconds | 4/5 |
 
-| Ollama Llama 3.2 | 25.23 seconds | 3/5 |
+| Ollama Llama 3.2 | 9.97 seconds | 3/5 |
 
 
 
@@ -110,15 +104,15 @@ I tested three models using the same three prompts.
 
 
 
-\- Small Groq was the fastest in my experiment.
+\- Large Groq was the fastest in this experiment.
 
-\- Large Groq provided detailed and well-structured answers.
+\- Small Groq produced a clear and concise answer.
 
 \- Both Groq models received a quality score of 4/5.
 
-\- Local Ollama worked successfully but took longer on my computer.
+\- Local Ollama successfully generated an answer but took longer.
 
-\- The Ollama model received a quality score of 3/5.
+\- Ollama received a quality score of 3/5.
 
 
 
@@ -152,7 +146,7 @@ This demonstrated that I can switch between cloud and local models without chang
 
 
 
-\*\*Selected model: Groq GPT-OSS 20B\*\*
+\*\*Selected model: Groq GPT-OSS 120B\*\*
 
 
 
@@ -162,13 +156,13 @@ Reason:
 
 \- It achieved a quality score of 4/5.
 
-\- It had the fastest average response time in my experiment.
+\- It was the fastest model in my latest experiment.
 
-\- It provides a good balance between response quality and speed.
+\- It generated a clear and informative answer.
 
 
 
-The large Groq model remains an alternative when more detailed responses are needed.
+The small Groq model remains a good alternative.
 
 
 
@@ -181,6 +175,4 @@ Today I learned how open-weight and closed models differ, explored Groq and Olla
 
 
 Most importantly, I successfully connected StudyBuddy to both a cloud LLM and a local LLM using a single configurable function.
-
-
 

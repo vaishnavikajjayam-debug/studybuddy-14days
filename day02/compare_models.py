@@ -19,9 +19,7 @@ models = {
 
 # Same three prompts for every model
 prompts = [
-    "What is generative AI? Explain in simple words.",
-    "Explain the difference between AI and machine learning in three points.",
-    "Give three practical examples of AI agents in education."
+    "What is generative AI? Answer in one line."
 ]
 
 for prompt_number, prompt in enumerate(prompts, start=1):

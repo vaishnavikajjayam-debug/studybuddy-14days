@@ -1,4 +1,4 @@
-
+from studybuddy.schemas import FlashcardSet, QuizSet
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
@@ -39,3 +39,31 @@ study_chain = (
     | llm
     | StrOutputParser()
 )
+
+# DAY 5: Generate structured flashcards
+def make_flashcards(topic: str):
+    flashcard_maker = llm.with_structured_output(FlashcardSet)
+
+    prompt = (
+        f"Create exactly five beginner-friendly flashcards about {topic}. "
+        "Each card must have a clear question and a concise, accurate answer. "
+        "Ensure all cards are distinct and focus on important concepts."
+    )
+
+    result = flashcard_maker.invoke(prompt)
+    return result
+
+
+# DAY 5: Generate structured quiz questions
+def make_quiz(topic: str):
+    quiz_maker = llm.with_structured_output(QuizSet)
+
+    prompt = (
+        f"Create exactly three beginner-friendly multiple-choice questions about {topic}. "
+        "Each question must have exactly four distinct options and exactly one correct answer. "
+        "Set correct_index to the zero-based index of the correct option (0, 1, 2, or 3). "
+        "Ensure the correct answer is actually correct."
+    )
+
+    result = quiz_maker.invoke(prompt)
+    return result

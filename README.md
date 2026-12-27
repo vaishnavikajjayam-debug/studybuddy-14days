@@ -4,38 +4,50 @@
 
 StudyBuddy is an AI-powered study assistant that I am developing as part of the **14 Days of AI Agents Challenge by Indian Data Club**.
 
-The main goal of this project is to build an intelligent learning companion that helps beginners learn Python programming more effectively. StudyBuddy will help students understand Python concepts, explore study materials, ask questions, and get explanations with practical examples.
-
-Throughout this 14-day challenge, I will gradually explore Artificial Intelligence, Large Language Models (LLMs), AI Agents, and related technologies to develop StudyBuddy into a useful study assistant.
+The goal is to build an intelligent learning companion that helps beginners understand programming concepts, ask questions, and learn through simple explanations and interactive study materials.
 
 ## Project Topic
 
 **Python Programming for Beginners**
 
-## Project Goals
+## StudyBuddy v0.1 – First Web App
 
-- Help beginners understand Python programming concepts.
-- Provide simple explanations with examples.
-- Answer questions related to Python.
-- Help students learn from study materials and documents.
-- Gradually develop an AI-powered study assistant.
+I have built the first web version of StudyBuddy using **Streamlit, Python, and LangChain**.
 
-## Technologies and Concepts
+### Features
 
-- Artificial Intelligence (AI)
-- Generative AI
-- Large Language Models (LLMs)
-- AI Agents
-- Python Programming
+- **Chat with StudyBuddy:** Ask questions and receive beginner-friendly explanations. The chatbot maintains conversation history.
+- **Explain:** Enter a topic and receive an explanation in three short revision points.
+- **Flashcards:** Generate five structured question-and-answer flashcards for any study topic.
+
+### Screenshot
+
+![StudyBuddy v0.1](screenshots/studybuddy-v0.1.png)
+
+## Technologies Used
+
+- Python
+- Streamlit
+- LangChain
+- Groq LLM
+- Ollama
+- Pydantic
+- Git and GitHub
 
 ## Challenge Progress
 
-|  Day  |             Topic            |   Status  |
------------------------------------------------------
-| Day 01 | Introduction to AI Agents | In Progress |
+|  Day   |               Topic                   |     Status    |
+|--------|---------------------------------------|---------------|
+| Day 01 |       Introduction to AI Agents       |    Completed   |
+| Day 02 | Python Fundamentals and Project Setup |    Completed   |
+| Day 03 |      Exploring and Comparing LLMs     |    Completed   |
+| Day 04 |           LangChain Chains            |    Completed   |
+| Day 05 |    Structured Outputs with Pydantic   |    Completed   |
+| Day 06 |    Chatbot with Conversation History  |    Completed   |
+| Day 07 |      StudyBuddy Streamlit Web App     |    Completed   |
 
 ## About the Challenge
 
-This project is part of the 14 Days of AI Agents Challenge organized by Indian Data Club.
+This project is part of the **14 Days of AI Agents Challenge** organized by Indian Data Club.
 
-More updates and improvements will be added as I progress through the challenge.
+I will continue improving StudyBuddy as I explore more AI and agent-building concepts throughout the challenge.

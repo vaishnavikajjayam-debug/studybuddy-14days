@@ -2,7 +2,13 @@
 import streamlit as st
 
 from studybuddy.chat import SYSTEM_MESSAGE, chat
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import (
+    study_chain,
+    make_flashcards,
+    map_reduce_summary
+)
+
+from studybuddy.loaders import load_all
 
 
 # --------------------------------
@@ -37,6 +43,39 @@ topic = st.sidebar.text_input(
     "Enter a topic to study",
     placeholder="Example: Python functions"
 )
+
+# --------------------------------
+# DAY 8: Summarise my notes
+# --------------------------------
+
+if st.sidebar.button("Summarise my notes", use_container_width=True):
+
+    with st.spinner("Loading and summarising your documents..."):
+        try:
+            documents = load_all("data")
+            documents = [
+                doc for doc in documents
+                 if doc.metadata.get("source", "").endswith("python_notes.txt")
+            ]
+
+
+            if documents:
+                summary = map_reduce_summary(documents)
+                st.session_state.document_summary = summary
+                st.session_state.document_count = len(documents)
+            else:
+                st.sidebar.warning("No PDF or text documents found in data/.")
+
+        except Exception as e:
+            st.sidebar.error(f"Could not summarise documents: {e}")
+
+
+if "document_summary" in st.session_state:
+    st.subheader("Document Summary")
+    st.caption(
+        f"Loaded {st.session_state.document_count} document pages/files."
+    )
+    st.write(st.session_state.document_summary)
 
 
 # --------------------------------

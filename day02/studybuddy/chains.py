@@ -67,3 +67,59 @@ def make_quiz(topic: str):
 
     result = quiz_maker.invoke(prompt)
     return result
+
+# DAY 8: Summarise a document
+summarise_prompt = ChatPromptTemplate.from_template(
+    """
+    You are a helpful study assistant.
+
+    Summarise the following document in simple language
+    for a beginner learning Python.
+
+    Include:
+    - Main ideas
+    - Important concepts
+    - Key takeaways
+
+    Keep the summary clear and concise.
+
+    Document:
+    {text}
+    """
+)
+
+# Build the summarisation chain
+summarise_chain = summarise_prompt | llm | StrOutputParser()
+
+# DAY 8: Map-Reduce summarisation
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+def map_reduce_summary(documents):
+
+    # Combine document contents
+    full_text = "\n\n".join(
+        doc.page_content for doc in documents
+    )
+
+    # Split the text into manageable chunks
+    text_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=6000,
+        chunk_overlap=300
+    )
+
+    chunks = text_splitter.split_text(full_text)
+
+    # MAP: Summarise each chunk
+    chunk_summaries = summarise_chain.batch(
+        [{"text": chunk} for chunk in chunks]
+    )
+
+    # REDUCE: Combine chunk summaries
+    combined_text = "\n\n".join(chunk_summaries)
+
+    final_summary = summarise_chain.invoke(
+        {"text": combined_text}
+    )
+
+    return final_summary

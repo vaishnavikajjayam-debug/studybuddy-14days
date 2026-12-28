@@ -1,0 +1,46 @@
+Python Programming - Study Notes
+
+Source: Python Official Tutorial
+https://docs.python.org/3/tutorial/
+
+1. Introduction
+Python is a high-level, interpreted programming language.
+It is designed to be easy to read and understand.
+
+2. Variables
+Variables are used to store data.
+Example:
+name = "Python"
+age = 30
+
+3. Data Types
+Common Python data types include:
+- int: Integer numbers
+- float: Decimal numbers
+- str: Text
+- bool: True or False values
+- list: Ordered collection of items
+- dict: Collection of key-value pairs
+
+4. Conditional Statements
+Conditional statements allow programs to make decisions.
+Example:
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")
+
+5. Loops
+Loops repeat a block of code.
+Python supports for loops and while loops.
+
+6. Functions
+Functions are reusable blocks of code.
+They are defined using the def keyword.
+Example:
+def greet(name):
+    return "Hello, " + name
+
+7. Why Python is Useful
+Python is used in web development, automation, data science,
+artificial intelligence, and machine learning.

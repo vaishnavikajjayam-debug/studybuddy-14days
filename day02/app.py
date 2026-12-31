@@ -9,6 +9,7 @@ from studybuddy.chains import (
 )
 
 from studybuddy.loaders import load_all
+from studybuddy.rag import rag_chain, retriever
 
 
 # --------------------------------
@@ -168,3 +169,48 @@ if prompt := st.chat_input("Ask me anything you are studying"):
 
         except Exception as e:
             st.error(f"Something went wrong: {e}")
+
+# --------------------------------
+# DAY 11: Ask my notes (RAG)
+# --------------------------------
+
+st.sidebar.divider()
+st.sidebar.subheader("📚 Ask my notes")
+
+rag_question = st.sidebar.text_input(
+    "Ask a question from your notes",
+    placeholder="Example: What is a Python module?"
+)
+
+if st.sidebar.button("Get answer from notes", use_container_width=True):
+
+    if rag_question.strip():
+        with st.spinner("Searching your notes and preparing an answer..."):
+            try:
+                answer = rag_chain.invoke(rag_question)
+                sources = retriever.invoke(rag_question)
+
+                st.session_state.rag_answer = answer
+                st.session_state.rag_sources = sources
+
+            except Exception as e:
+                st.sidebar.error(f"Could not answer from notes: {e}")
+    else:
+        st.sidebar.warning("Please enter a question first.")
+
+
+# Display RAG answer and sources
+if "rag_answer" in st.session_state:
+    st.subheader("📖 Answer from your notes")
+    st.write(st.session_state.rag_answer)
+
+    with st.expander("View retrieved sources"):
+        for index, doc in enumerate(
+            st.session_state.rag_sources, start=1
+        ):
+            source = doc.metadata.get("source", "Unknown source")
+            page = doc.metadata.get("page", "Not available")
+
+            st.markdown(f"**Source {index}: {source} | Page: {page}**")
+            st.write(doc.page_content)
+            st.divider()

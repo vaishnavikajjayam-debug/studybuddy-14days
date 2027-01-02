@@ -1,0 +1,167 @@
+{
+  "name": "StudyBuddy AI Agent - Day 13",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "daed280e-bab6-461c-bc02-b542d4a0483c",
+      "name": "When chat message received",
+      "webhookId": "9141bdef-8e79-49f4-8337-598691733669"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly AI study assistant for beginners.\n\nRules:\n1. Use the Wikipedia tool whenever you need background facts, important people, or dates.\n2. Always use the Calculator tool for arithmetic instead of guessing.\n3. Keep explanations clear, beginner-friendly and under 150 words.\n4. End every explanation with one short check-your-understanding question.\n5. Maintain a helpful conversation and use the available conversation context when answering follow-up questions.\n6. If a tool is unavailable or fails, be honest and explain that clearly.\nBefore answering any question about earlier messages, check the conversation history provided by memory and use it to answer accurately. Never claim that no earlier topic was mentioned if it appears in the conversation history."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d4e9fec6-50e7-4dbc-8f0e-566b111a03d6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "b1257336-b6b3-46cb-b395-95c8f7ffd76e",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "oVvTLAgHQLKrDVtV",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "a73effb5-378d-44ac-b26c-6ea6bfcf89d4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "f3ceb56e-de2b-498f-bd03-058bd8b149b6",
+      "name": "Wikipedia",
+      "notes": "StudyBuddy Wikipedia Tool:\nUsed to retrieve background information,\nfacts, important people, and historical dates\nwhen answering students' questions."
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        480,
+        304
+      ],
+      "id": "1f5f36f5-a7db-45ee-bb97-00987913aca6",
+      "name": "Calculator",
+      "notes": "StudyBuddy Calculator Tool:\nUse this tool to perform arithmetic calculations\naccurately instead of guessing mathematical answers."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "08eb6b9d-f0a1-4592-a168-b60d3a83c91b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8b1f3af1e02cda2e958a16d3900fa48ed0e42fc28f9b16fef61177d443ca842b"
+  },
+  "nodeGroups": [],
+  "id": "dRZyDOxilXfDcQmI",
+  "tags": []
+}

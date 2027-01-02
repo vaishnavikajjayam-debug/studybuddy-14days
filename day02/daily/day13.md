@@ -24,7 +24,7 @@ Built StudyBuddy, a beginner-friendly AI study assistant using n8n and Groq.
 
 
 
-\## Simple Memory Configuration
+## Simple Memory Configuration
 
 \- Session ID: Connected Chat Trigger Node
 
